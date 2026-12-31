@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+      - name: 语法检查
+        run: python -m compileall -q tools
+      - name: CLI 可用性
+        run: python tools/repatch.py --help
+      - name: 自检（无固件时自动跳过）
+        run: python tools/repatch.py selftest --dir work
+
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 设备端脚本语法
+        run: |
+          sh -n tools/block_ota.sh
+          sh -n tools/at_readonly.sh

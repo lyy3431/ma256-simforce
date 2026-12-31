@@ -1,0 +1,50 @@
+# ---- 厂商固件与前端资源（版权原因不入库，请从自己的设备 dump）----
+*.bin
+*.bin.gz
+*.patched
+*.patched.bin
+*.patched.gz
+goahead.bin
+zte_mifi.bin
+iccid_check.bin
+work/**
+!work/README.md
+repatch_work/
+latest.json
+
+# ---- 设备前端 JS（厂商代码）----
+com.js
+net.js
+set.js
+ext_set.js
+restore_work/
+
+# ---- 拆机照片（体积大，个人资料）----
+imgcrop/
+*.miora
+
+# ---- NV 备份（含 IMEI/ICCID/IMSI 等标识）----
+nv_backup_*.txt
+nv_now.txt
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+_selftest_*
+
+# ---- 临时文件 ----
+*.log
+*.tmp
+t.bin
+~$*
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
